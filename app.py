@@ -16,8 +16,9 @@ if not groq_api_key:
     st.stop()
 
 # Langsmith tracking (optional)
-os.environ["LANGCHAIN_TRACING_V2"] = "true"
-os.environ["LANGCHAIN_PROJECT"] = "Simple Q&A Chatbot With GROQ"
+if os.getenv("LANGCHAIN_API_KEY"):
+    os.environ["LANGCHAIN_TRACING_V2"] = "true"
+    os.environ["LANGCHAIN_PROJECT"] = "Simple Q&A Chatbot With GROQ"
 
 # Prompt template
 prompt = ChatPromptTemplate.from_messages([
